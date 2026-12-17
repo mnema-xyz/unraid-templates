@@ -38,6 +38,35 @@ Turn on *Autostart* for all three in the Docker tab, in the order postgresql18,
 SeaweedFS-Mnema, Mnema-Talk, with a wait of 10 seconds after the first two:
 Talk exits when the database is not up yet when it starts.
 
+## Image tags and pinning (decision)
+
+The templates use minor-version tags (`mnemo:0.1`, `mnema-talk:3.3`, a
+SeaweedFS minor) and not digests. This is a deliberate, accepted trade-off:
+Unraid's update check compares the tag, so a digest pin would never offer
+patch updates and installs would silently stay on vulnerable builds. The cost
+is that a registry tag can move; the images are published only from the
+owners' release pipelines. Move to a new minor release by reading the
+changelog and editing the tag by hand.
+
+`pending/mnema-talk.xml.pending` is parked and not scanned. Its
+`ComposeSourceCommit` tracks `main`; **before the compose package is
+published, pin it to the exact post-merge commit SHA** with `pin-commit.sh`
+(`scripts/check-pin.sh` checks the pin is reachable from `origin/main`).
+
+## Upgrading Mnemo from a root-run install
+
+Mnemo now runs as `--user 99:100 --read-only`. An install from before this
+change may have root-owned files in its appdata folder (the daily token-count
+state in `/data`), which the container can then no longer write. Run once,
+then restart Mnemo:
+
+```sh
+chown -R 99:100 /mnt/user/appdata/mnemo
+```
+
+(Use your own *Appdata path*.) The image needs no root and has no init step
+that could do this itself. New installs are unaffected.
+
 ## Backups
 
 `scripts/mnema-talk-backup.sh` makes a consistent backup of the three
@@ -86,6 +115,7 @@ containers have other names than `postgresql18`, `SeaweedFS-Mnema` and
 | `ca_profile.xml` | repository profile |
 | `icon.png`, `icon-mnemo.png`, `icon-seaweedfs.png` | app icons (256x256); the SeaweedFS icon is the upstream logo (Apache-2.0) |
 | `pin-commit.sh` | pins the compose draft to the commit of `mnema-talk/` |
+| `scripts/check-docs.sh` | checks the upgrade note and pinning notes are present |
 | `scripts/mnema-talk-backup.sh` | nightly backup with restore test for the three-container install |
 
 Support: [Talk issues](https://github.com/mnema-xyz/talk/issues) (Talk and
