@@ -18,7 +18,7 @@
   <License>MIT</License>
   <Category>Network:Messenger Tools:</Category>
   <ExtraSearchTerms>ai assistant bot chatbot llm claude openai ollama mnema talk</ExtraSearchTerms>
-  <Overview>The helper bot for your Mnema Talk server. Ask it in chat and it answers with live weather, exact maths, time zones, unit conversion and Wikipedia. You bring your own AI provider and key (Anthropic, OpenAI, or a local model through an OpenAI-compatible server such as Ollama); there are daily token and cost limits so the bill stays boring. Needs a Mnema Talk server 3.1 or newer on which you are the owner. Add Mnemo in Talk first (Admin area, Bots), copy the token, then fill in this template. Guide: https://github.com/mnema-xyz/talk-mnemo-bot/blob/main/README.md#install-on-unraid</Overview>
+  <Overview>The helper bot for your Mnema Talk server. Ask it in chat and it answers with live weather, exact maths, time zones, unit conversion and Wikipedia. You bring your own AI provider and key (Anthropic, OpenAI, or a local model through an OpenAI-compatible server such as Ollama); there are daily token and cost limits so the bill stays boring. Needs a Mnema Talk server 3.1 or newer on which you are the owner. Add Mnemo in Talk first (Admin area, Bots), copy the token, then fill in this template. Upgrading an install that ran as root: run chown -R 99:100 on the appdata folder once (see the Description). Guide: https://github.com/mnema-xyz/talk-mnemo-bot/blob/main/README.md#install-on-unraid</Overview>
   <Description>Mnemo is a self-hosted AI helper for Mnema Talk.&#xD;
 &#xD;
 - Mention it or use /ask: weather, calculator, time zones, units, Wikipedia&#xD;
@@ -27,7 +27,9 @@
 - Per-member and per-channel rate limits and a daily token or cost budget&#xD;
 - Admin-only /details shows what was sent where&#xD;
 &#xD;
-**Before you start:** add Mnemo to your Talk server under Admin area, Bots (Add from manifest) and copy the bot token, which is shown once. No AI account yet? Set the provider to fake for a dry run that costs nothing.</Description>
+**Before you start:** add Mnemo to your Talk server under Admin area, Bots (Add from manifest) and copy the bot token, which is shown once. No AI account yet? Set the provider to fake for a dry run that costs nothing.&#xD;
+&#xD;
+**Upgrading from a version that ran as root:** the container now runs as 99:100 with a read-only root filesystem, so files an older install wrote into the appdata folder as root can no longer be updated. Run this once in the Unraid terminal, then restart Mnemo: `chown -R 99:100 /mnt/user/appdata/mnemo` (use your own Appdata path). New installs need nothing.</Description>
   <Config Name="Talk server URL" Target="MNEMA_URL" Default="https://talk.example.com" Mode="" Description="The public address of your Mnema Talk server, the one members open. Required." Type="Variable" Display="always" Required="true" Mask="false"/>
   <Config Name="Bot token" Target="MNEMA_TOKEN" Default="" Mode="" Description="The bot token Talk showed once when you added Mnemo (Admin area, Bots). Required." Type="Variable" Display="always" Required="true" Mask="true"/>
   <Config Name="AI provider" Target="MNEMO_PROVIDER" Default="anthropic|openai|openai-compatible|fake" Mode="" Description="anthropic (default), openai, openai-compatible (Ollama, OpenRouter, LM Studio, vLLM) or fake (no AI, echoes the question, for a free dry run)." Type="Variable" Display="always" Required="true" Mask="false">anthropic</Config>
