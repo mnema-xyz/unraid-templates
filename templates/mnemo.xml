@@ -1,5 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
+  <!-- Image tag: 0.1 follows the 0.1.x patch releases and is deliberately not a digest, so the Docker tab can offer updates. To move to a new minor release, read the changelog, then edit the Repository tag by hand. -->
+  <!-- Runs as 99:100 (nobody:users, the owner of Unraid appdata shares); the image runs as an unprivileged user and needs no root. -->
   <Name>Mnemo</Name>
   <Repository>ghcr.io/mnema-xyz/mnemo:0.1</Repository>
   <Registry>https://github.com/mnema-xyz/talk-mnemo-bot/pkgs/container/mnemo</Registry>
@@ -12,7 +14,7 @@
   <ReadMe>https://github.com/mnema-xyz/talk-mnemo-bot/blob/main/README.md#install-on-unraid</ReadMe>
   <TemplateURL>https://raw.githubusercontent.com/mnema-xyz/unraid-templates/main/templates/mnemo.xml</TemplateURL>
   <Icon>https://raw.githubusercontent.com/mnema-xyz/unraid-templates/main/icon-mnemo.png</Icon>
-  <ExtraParams>--user 0:0 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --tmpfs /tmp</ExtraParams>
+  <ExtraParams>--user 99:100 --read-only --cap-drop=ALL --security-opt=no-new-privileges:true --tmpfs /tmp</ExtraParams>
   <License>MIT</License>
   <Category>Network:Messenger Tools:</Category>
   <ExtraSearchTerms>ai assistant bot chatbot llm claude openai ollama mnema talk</ExtraSearchTerms>
@@ -39,7 +41,7 @@
   <Config Name="Questions per channel per minute" Target="MNEMO_CHANNEL_LIMIT_PER_MINUTE" Default="20" Mode="" Description="0 = no limit." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Allowed channels" Target="MNEMO_ALLOWED_CHANNELS" Default="" Mode="" Description="Comma-separated channel IDs where Mnemo answers. Empty = every channel it can see." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Send display name" Target="MNEMO_SEND_DISPLAY_NAME" Default="false|true" Mode="" Description="Tell the AI provider the asker's display name." Type="Variable" Display="advanced" Required="false" Mask="false">false</Config>
-  <Config Name="Read attachments" Target="MNEMO_ATTACHMENTS_ENABLED" Default="true|false" Mode="" Description="Let Mnemo read images, PDFs and text files up to 10 MB, after the owner of the file consents." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
+  <Config Name="Read attachments" Target="MNEMO_ATTACHMENTS_ENABLED" Default="true|false" Mode="" Description="Let Mnemo read images, PDFs and text files up to 10 MB, after the member who asks consents. The consent prompt goes to the asker, not to whoever posted the file." Type="Variable" Display="advanced" Required="false" Mask="false">true</Config>
   <Config Name="Web search provider" Target="MNEMO_SEARCH_PROVIDER" Default="|brave|tavily" Mode="" Description="Optional web search. Needs the search key below; empty = off." Type="Variable" Display="advanced" Required="false" Mask="false"/>
   <Config Name="Web search API key" Target="MNEMO_SEARCH_API_KEY" Default="" Mode="" Description="Key of the search provider." Type="Variable" Display="advanced" Required="false" Mask="true"/>
 </Container>
