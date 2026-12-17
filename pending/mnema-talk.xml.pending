@@ -6,7 +6,7 @@
   <AppTemplateType>compose</AppTemplateType>
   <ComposeSourceRepository>mnema-xyz/unraid-templates</ComposeSourceRepository>
   <ComposeProjectPath>mnema-talk</ComposeProjectPath>
-  <ComposeSourceCommit>294f0ef79f2cceb39144ce90f542f5ecfb9a3f8f</ComposeSourceCommit>
+  <ComposeSourceCommit>main</ComposeSourceCommit>
   <Network>bridge</Network>
   <MyIP/>
   <Shell>sh</Shell>
