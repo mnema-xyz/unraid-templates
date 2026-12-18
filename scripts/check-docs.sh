@@ -10,5 +10,14 @@ chk README.md 'chown -R 99:100'
 chk README.md 'Image tags and pinning'
 chk README.md 'exact post-merge commit SHA'
 python3 -c "import xml.dom.minidom as m;m.parse('templates/mnemo.xml')" || fail=1
+# Key rotation: the Unraid compose stack and the Talk template must pass the
+# rotation variables through, or the documented leaked-secret procedure is
+# silently dropped by compose (R11-20).
+for v in JWT_SECRET_PREVIOUS DATA_KEY DATA_KEY_PREVIOUS CORS_ALLOWED_ORIGINS METRICS_TOKEN; do
+  chk mnema-talk/compose.yaml "- $v=\${$v:-}"
+  chk mnema-talk/.env.example "^$v="
+  chk templates/mnema-talk.xml "Target=\"$v\""
+done
+python3 -c "import xml.dom.minidom as m;m.parse('templates/mnema-talk.xml')" || fail=1
 [ $fail = 0 ] && echo "ok: docs checks pass"
 exit $fail

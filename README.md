@@ -67,6 +67,18 @@ chown -R 99:100 /mnt/user/appdata/mnemo
 (Use your own *Appdata path*.) The image needs no root and has no init step
 that could do this itself. New installs are unaffected.
 
+## Rotating keys (leaked JWT secret)
+
+Both the Docker template and the compose stack pass `JWT_SECRET_PREVIOUS`,
+`DATA_KEY` and `DATA_KEY_PREVIOUS` through (advanced fields in the template,
+`.env` entries in the compose stack). If the JWT secret leaks: copy the old
+value into `JWT_SECRET_PREVIOUS`, set a new `JWT_SECRET`, restart the
+container, then run `rotate-keys` as described under "Rotating keys" in the
+Talk docs (https://github.com/mnema-xyz/talk/blob/main/doc/operations.md).
+Set `DATA_KEY` (`openssl rand -hex 32`) to keep two-factor, webhook and push
+secrets under a key of their own; without it they are sealed under the JWT
+secret. Clear the `*_PREVIOUS` values after rotation.
+
 ## Backups
 
 `scripts/mnema-talk-backup.sh` makes a consistent backup of the three
