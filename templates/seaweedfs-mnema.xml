@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>SeaweedFS-Mnema</Name>
-  <Repository>chrislusf/seaweedfs:4.54</Repository>
+  <Repository>chrislusf/seaweedfs:4.57</Repository>
   <Registry>https://hub.docker.com/r/chrislusf/seaweedfs</Registry>
   <Network>bridge</Network>
   <MyIP/>
