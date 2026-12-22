@@ -19,5 +19,10 @@ for v in JWT_SECRET_PREVIOUS DATA_KEY DATA_KEY_PREVIOUS CORS_ALLOWED_ORIGINS MET
   chk templates/mnema-talk.xml "Target=\"$v\""
 done
 python3 -c "import xml.dom.minidom as m;m.parse('templates/mnema-talk.xml')" || fail=1
+# SeaweedFS: the compose file and the standalone template must pin the same tag.
+cv=$(sed -n -E 's#.*image: chrislusf/seaweedfs:([0-9.]+).*#\1#p' mnema-talk/compose.yaml)
+tv=$(sed -n -E 's#.*<Repository>chrislusf/seaweedfs:([0-9.]+)</Repository>.*#\1#p' templates/seaweedfs-mnema.xml)
+[ -n "$cv" ] && [ "$cv" = "$tv" ] || { echo "FAIL: SeaweedFS pin differs (compose '$cv', template '$tv')" >&2; fail=1; }
+python3 -c "import xml.dom.minidom as m;m.parse('templates/seaweedfs-mnema.xml')" || fail=1
 [ $fail = 0 ] && echo "ok: docs checks pass"
 exit $fail

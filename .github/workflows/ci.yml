@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  checks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Docs and pin checks
+        run: |
+          sh scripts/check-docs.sh
+          sh scripts/check-pin.sh
+      - name: Templates are well-formed XML
+        run: |
+          python3 - <<'PY'
+          import glob, sys
+          import xml.dom.minidom as m
+          files = sorted(glob.glob("templates/*.xml") + glob.glob("pending/*.pending") + ["ca_profile.xml"])
+          for f in files:
+              m.parse(f)
+              print("ok:", f)
+          PY
