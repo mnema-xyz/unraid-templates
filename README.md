@@ -40,7 +40,7 @@ Talk exits when the database is not up yet when it starts.
 
 ## Image tags and pinning (decision)
 
-The templates use minor-version tags (`mnemo:0.1`, `mnema-talk:3.3`, a
+The templates use minor-version tags (`mnemo:0.1`, `mnema-talk:4.0`, a
 SeaweedFS minor) and not digests. This is a deliberate, accepted trade-off:
 Unraid's update check compares the tag, so a digest pin would never offer
 patch updates and installs would silently stay on vulnerable builds. The cost

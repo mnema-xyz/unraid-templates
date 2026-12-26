@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <Container version="2">
   <Name>Mnema-Talk</Name>
-  <Repository>ghcr.io/mnema-xyz/mnema-talk:3.3</Repository>
+  <Repository>ghcr.io/mnema-xyz/mnema-talk:4.0</Repository>
   <Registry>https://github.com/mnema-xyz/talk/pkgs/container/mnema-talk</Registry>
   <AppTemplateType>compose</AppTemplateType>
   <ComposeSourceRepository>mnema-xyz/unraid-templates</ComposeSourceRepository>
